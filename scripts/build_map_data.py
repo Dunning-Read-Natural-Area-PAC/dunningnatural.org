@@ -99,6 +99,10 @@ JUNCTIONS = {  # metres east, north of (LON0, LAT0)
     "trailhead": (270, 73),
 }
 
+# Being built: drawn dashed, and left out of the trail length. It will run on to
+# Irving Park Rd; resurvey it when it does.
+UNFINISHED = {"Irving Park spur"}
+
 STRETCHES = [  # track, first point, last point, from, to
     (1, 1, 36, "north-west bridge", "north"),
     (1, 36, 52, "north", "middle"),
@@ -149,13 +153,16 @@ def build_trails(qgis):
             ]
             + points[-1:]
         )
-        total += length(points)
+        unfinished = b in UNFINISHED
+        if not unfinished:
+            total += length(points)
         features.append(
             feature(
                 "LineString",
                 [to_lonlat(p) for p in simplify(points, 0.3)],
                 name=f"{a} to {b}",
                 metres=round(length(points)),
+                **({"unfinished": True} if unfinished else {}),
             )
         )
     write("trails.geojson", features)

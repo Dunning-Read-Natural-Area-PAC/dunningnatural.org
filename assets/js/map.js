@@ -1,4 +1,4 @@
-import { createParkMap, followLocation } from "./lib/park-map.js";
+import { DATA, createParkMap, followLocation } from "./lib/park-map.js";
 
 const element = document.getElementById("map");
 const status = document.getElementById("map-status");
@@ -21,13 +21,7 @@ const ICONS = {
 
 async function addPlaces() {
     const places = await (await fetch(element.dataset.places)).json();
-    places.forEach(({ kind, name, latlng, note }) => {
-        const popup = document.createElement("div");
-        const title = document.createElement("strong");
-        title.textContent = name;
-        popup.append(title);
-        if (note) popup.append(document.createElement("br"), note);
-
+    const markers = places.map(({ kind, name, latlng, note }) =>
         L.marker(latlng, {
             title: name,
             alt: name,
@@ -36,9 +30,26 @@ async function addPlaces() {
                 iconSize: [28, 28],
                 html: `<span class="place-dot place-${kind}"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">${ICONS[kind]}</svg></span>`,
             }),
-        }).addTo(map).bindPopup(popup);
-    });
+        }).addTo(map).bindPopup(popupContent(name, note)));
+
+    document.querySelectorAll("[data-place]").forEach((button) =>
+        button.addEventListener("click", () => {
+            element.scrollIntoView({ block: "center" });
+            const marker = markers[button.dataset.place];
+            map.setView(marker.getLatLng(), Math.max(map.getZoom(), 18), { animate: false });
+            marker.openPopup();
+        }));
 }
+
+function popupContent(name, ...rest) {
+    const popup = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = name;
+    popup.append(title);
+    rest.filter(Boolean).forEach((part) => popup.append(document.createElement("br"), part));
+    return popup;
+}
+
 addPlaces().catch(console.error);
 
 // --- Buttons ---
@@ -81,4 +92,74 @@ findMe.addEventListener("click", () => {
             status.textContent = "Couldn't get your location. Check that your browser is allowed to share it.";
         },
     });
+});
+
+// --- Layers ---
+
+const panel = document.getElementById("layers");
+const layersButton = document.getElementById("layers-button");
+
+function showPanel(open) {
+    panel.hidden = !open;
+    layersButton.setAttribute("aria-expanded", String(open));
+}
+
+layersButton.addEventListener("click", () => showPanel(panel.hidden));
+document.getElementById("layers-close").addEventListener("click", () => {
+    showPanel(false);
+    layersButton.focus();
+});
+panel.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    showPanel(false);
+    layersButton.focus();
+});
+
+// Each layer is created the first time it's switched on.
+function connectLayer(id, create) {
+    const box = document.getElementById(`layer-${id}`);
+    const legend = document.getElementById(`legend-${id}`);
+    let layer;
+    const update = async () => {
+        if (legend) legend.hidden = !box.checked;
+        try {
+            layer ??= create();
+            const made = await layer;
+            if (box.checked) made.addTo(map);
+            else made.remove();
+        } catch (error) {
+            console.error(error);
+            layer = undefined;
+            box.checked = false;
+            if (legend) legend.hidden = true;
+            status.textContent = "That layer couldn't be loaded. Please try again.";
+        }
+    };
+    box.addEventListener("change", update);
+    if (box.checked) update(); // browsers restore ticked boxes on reload
+}
+
+connectLayer("elevation", async () => {
+    const { terrain } = await ready;
+    return L.imageOverlay(`${DATA}elevation.webp`, terrain, { pane: "data", opacity: 0.85 });
+});
+
+connectLayer("tour", async () => {
+    const { markers } = await (await fetch(element.dataset.tour)).json();
+    // Numbered by position, like the list on /tour; the ids skip 6.
+    return L.layerGroup(markers.map(({ popup, latlng }, i) => {
+        const link = document.createElement("a");
+        link.href = "/tour/";
+        link.textContent = "Listen on the audio tour";
+        return L.marker(latlng, {
+            title: `Audio tour stop: ${popup}`,
+            alt: `Audio tour stop: ${popup}`,
+            zIndexOffset: 500,
+            icon: L.divIcon({
+                className: "place-marker",
+                iconSize: [28, 28],
+                html: `<span class="place-dot place-tour">${i + 1}</span>`,
+            }),
+        }).bindPopup(popupContent(popup, link));
+    }));
 });

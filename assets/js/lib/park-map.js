@@ -1,6 +1,6 @@
 // The base map shared by /map and /tour. Data comes from scripts/build_map_data.sh.
 
-const DATA = "/map/data/";
+export const DATA = "/map/data/";
 
 const COLORS = {
     ink: "#0D2F0C",
@@ -34,7 +34,8 @@ async function load(name) {
 }
 
 // Draws the natural area in `elementId`. Returns at once with { map, reset,
-// ready }; `ready` resolves to { bounds, terrain } once the data is drawn.
+// ready }; `ready` resolves to { terrain }, the corners of the terrain images, once
+// the data is drawn.
 export function createParkMap(elementId, options = {}) {
     const map = L.map(elementId, {
         zoomSnap: 0.25,
@@ -104,7 +105,7 @@ export function createParkMap(elementId, options = {}) {
         drawTrails(map, trails);
         home = L.geoJSON(boundary).getBounds();
         if (!moved) reset();
-        return { bounds: home, terrain: images.terrain };
+        return { terrain: images.terrain };
     });
 
     return { map, reset, ready };
@@ -159,7 +160,10 @@ function drawTrails(map, trails) {
     const resize = () => {
         const weight = Math.min(8, Math.max(2.5, 3.5 * 1.35 ** (map.getZoom() - 17)));
         casing.setStyle({ weight: weight + 3 });
-        core.setStyle({ weight });
+        core.setStyle((f) => ({
+            weight,
+            dashArray: f.properties.unfinished ? `0.1 ${weight * 2}` : null,
+        }));
     };
     resize();
     map.on("zoomend", resize);
