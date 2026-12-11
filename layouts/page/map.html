@@ -1,0 +1,20 @@
+{{ define "pagehead" }}{{ partial "head/leaflet.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $places := .Resources.Get "places.json" }}
+<section class="max-w-screen-xl m-auto px-4">
+    <div class="relative">
+        <div id="map" class="park-map h-[52vh] md:h-[65vh] min-h-[340px] max-h-[720px] rounded-lg"
+            data-places="{{ $places.RelPermalink }}" role="region" aria-label="Map of the natural area"></div>
+        <div class="absolute top-3 right-3 z-[1000] flex gap-2">
+            <button type="button" id="find-me" class="map-button" aria-pressed="false">Find me</button>
+            <button type="button" id="reset-view" class="map-button">Reset view</button>
+        </div>
+    </div>
+    <p id="map-status" class="min-h-6 pt-2 text-sm" role="status"></p>
+</section>
+{{ end }}
+
+{{ define "postbody" }}
+{{ partial "head/js.html" (dict "page" . "jsPath" "js/map.js") }}
+{{ end }}

@@ -23,3 +23,70 @@
 audio::-webkit-media-controls-panel {
     background-color: var(--color-green/40);
 }
+
+/* Maps on /map and /tour */
+.leaflet-container.park-map {
+  background: #E9ECE3;
+  font-family: inherit;
+  isolation: isolate;
+}
+
+.park-label {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: center;
+  color: #4A5245;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff;
+}
+
+.park-label-street { font-weight: 600; }
+.park-label-area { color: #5F665A; }
+.park-label-nature { font-style: italic; font-size: 14px; color: #2F4A22; }
+.park-label-water { font-style: italic; font-size: 13px; color: #1F5568; }
+
+.place-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #0D2F0C;
+  color: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+}
+
+.place-parking, .place-bus { background: #1F5FA8; border-radius: 6px; }
+
+/* The tap target stays 28px; only the drawing shrinks. */
+.is-far .place-dot { transform: scale(0.68); }
+.is-far .park-label { font-size: 11px; }
+.is-far .park-label-nature, .is-far .park-label-water { display: none; }
+
+.here-marker {
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #1F5FA8;
+  box-shadow: 0 0 0 2px #1F5FA8;
+}
+
+.map-button {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #fff;
+  color: #0D2F0C;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+
+.map-button:hover { background: #F6F8F5; }
+.map-button[aria-pressed="true"], .map-button[aria-expanded="true"] { background: #0D2F0C; color: #fff; }
+.map-button:focus-visible, 
+.place-marker:focus-visible { outline: 3px solid #A23E12; outline-offset: 2px; }
