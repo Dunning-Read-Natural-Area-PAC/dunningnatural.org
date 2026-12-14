@@ -15,6 +15,11 @@ pageRef = '/history'
 weight = 20
 
 [[menus.main]]
+name = 'Map'
+pageRef = '/map'
+weight = 25
+
+[[menus.main]]
 name = 'Who we are'
 pageRef = '/about'
 weight = 30

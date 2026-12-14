@@ -1,0 +1,88 @@
+{{ define "pagehead" }}{{ partial "head/leaflet.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $file := .Resources.Get "places.json" }}
+{{ $places := $file.Content | transform.Unmarshal }}
+<section class="max-w-screen-xl m-auto px-4">
+    <div class="relative">
+        <div id="map" class="park-map h-[52vh] md:h-[65vh] min-h-[340px] max-h-[720px] rounded-lg"
+            data-places="{{ $file.RelPermalink }}" data-tour="{{ "tour/data.json" | relURL }}"
+            role="region" aria-label="Map of the natural area"></div>
+
+        <div class="absolute top-3 right-3 z-[1000] flex gap-2">
+            <button type="button" id="find-me" class="map-button" aria-pressed="false">Find me</button>
+            <button type="button" id="reset-view" class="map-button">Reset<span class="max-sm:sr-only"> view</span></button>
+            <button type="button" id="layers-button" class="map-button" aria-expanded="false" aria-controls="layers">Layers</button>
+        </div>
+
+        <div id="layers" class="layers-panel" role="group" aria-label="Map layers" hidden>
+            <div class="flex items-center justify-between">
+                <h2 class="text-lg font-semibold">Layers</h2>
+                <button type="button" id="layers-close" class="layers-close" aria-label="Close layers">&times;</button>
+            </div>
+
+            <label class="layer-choice">
+                <input type="checkbox" id="layer-elevation">
+                <span><strong>Elevation</strong><br>Most of the ground varies by only about 12 feet, but that decides where water collects.</span>
+            </label>
+            <div id="legend-elevation" class="elevation-legend" hidden>
+                <p>Feet above sea level</p>
+                <ol>
+                    {{ range slice
+                        (dict "c" "#0D0887" "t" "Under 633 (lowest)")
+                        (dict "c" "#5302A4" "t" "633–635")
+                        (dict "c" "#8B0AA5" "t" "635–637")
+                        (dict "c" "#B93289" "t" "637–639")
+                        (dict "c" "#DB5C68" "t" "639–641")
+                        (dict "c" "#F48849" "t" "641–643")
+                        (dict "c" "#FEBC2B" "t" "643–645")
+                        (dict "c" "#F0F921" "t" "Over 645 (highest)") }}
+                    <li><span class="swatch" style="background: {{ .c | safeCSS }}"></span>{{ .t }}</li>
+                    {{ end }}
+                </ol>
+            </div>
+
+            <label class="layer-choice">
+                <input type="checkbox" id="layer-tour">
+                <span><strong>Audio tour</strong><br>Stops where you can listen to stories about the site.</span>
+            </label>
+        </div>
+    </div>
+
+    <ul class="map-key" aria-label="Map key">
+        <li><span class="key-line key-trail"></span>Trail</li>
+        <li><span class="key-line key-unfinished"></span>Unfinished path</li>
+        <li><span class="key-line key-boundary"></span>Natural area boundary</li>
+        <li><span class="swatch" style="background: #B5C2A6"></span>Woodland</li>
+        <li><span class="swatch" style="background: #8FBCCB"></span>Pond and wetland</li>
+    </ul>
+    <p id="map-status" class="min-h-6 pt-2 text-sm" role="status"></p>
+</section>
+
+<section class="max-w-screen-lg m-auto mb-10 px-4 grid gap-10 md:grid-cols-2">
+    <div class="space-y-4">
+        <h2 class="text-xl sm:text-2xl">Visiting</h2>
+        {{ .Content }}
+        <p>
+            <a class="inline-block px-6 py-3 rounded-md bg-dark-green text-white no-underline"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=41.95426,-87.79722">Directions to parking</a>
+        </p>
+    </div>
+
+    <div class="space-y-4">
+        <h2 class="text-xl sm:text-2xl">Places on the map</h2>
+        <ul class="space-y-3">
+            {{ range $i, $place := $places }}
+            <li>
+                <button type="button" class="place-link" data-place="{{ $i }}">{{ $place.name }}</button>
+                {{ with $place.note }}<br>{{ . }}{{ end }}
+            </li>
+            {{ end }}
+        </ul>
+    </div>
+</section>
+{{ end }}
+
+{{ define "postbody" }}
+{{ partial "head/js.html" (dict "page" . "jsPath" "js/map.js") }}
+{{ end }}

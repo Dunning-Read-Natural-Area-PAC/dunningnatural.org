@@ -9,3 +9,4 @@ node_modules/
 plan
 public/
 resources/
+assets/jsconfig.json
