@@ -14,13 +14,13 @@ function shortCaption(caption) {
     return text.slice(0, MAX_CAPTION_LENGTH).replace(/\s+\S*$/, '') + '…';
 }
 
-function postDescription(post) {
+function postDescription(post, label) {
     // Safari can't parse the "+0000" offset that Instagram returns
     const date = new Date(post.timestamp.replace(/\+0000$/, 'Z'))
-        .toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'America/Chicago' });
+        .toLocaleDateString(document.documentElement.lang, { dateStyle: 'long', timeZone: 'America/Chicago' });
     const caption = shortCaption(post.caption);
 
-    return `Instagram post, ${date}` + (caption ? `: ${caption}` : '');
+    return `${label}, ${date}` + (caption ? `: ${caption}` : '');
 }
 
 // Function to fetch and display Instagram feed
@@ -59,7 +59,7 @@ function getInstagramFeed() {
                 // so it isn't used as alt text.
                 const postText = document.createElement('span');
                 postText.classList.add("sr-only");
-                postText.textContent = postDescription(post);
+                postText.textContent = postDescription(post, feedContainer.dataset.postLabel);
 
                 const postImage = document.createElement('img');
                 postImage.src = post.media_url;

@@ -1,0 +1,15 @@
+{{- with partial "language-links.html" . -}}
+<nav class="px-4" aria-label="{{ i18n "languages" }}">
+  <ul class="list-none flex flex-wrap justify-center text-sm">
+    {{- range . }}
+    <li class="p-3">
+      {{- if .Current -}}
+      <span class="font-medium" aria-current="true">{{ .Name }}</span>
+      {{- else -}}
+      <a lang="{{ .Lang }}" hreflang="{{ .Lang }}" href="{{ .URL }}">{{ .Name }}</a>
+      {{- end -}}
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}
