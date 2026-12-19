@@ -9,5 +9,35 @@
             src="https://calendar.google.com/calendar/embed?height=600&wkst=2&ctz=America%2FChicago&bgcolor=%23f6f8f5&showTitle=0&showPrint=0&showTabs=0&src=M2UxYzFhOTVjMDk0YWZkNGI4NjA3Mjg3YTRiNGFlZWVmNjc1N2M2YjNhODI2OGM0Mzg1MTBkYjI4M2I1M2Q1ZEBncm91cC5jYWxlbmRhci5nb29nbGUuY29t&color=%23AD1457"
             style="border-width:0" width="800" height="600" frameborder="0" scrolling="no" position="relative"></iframe>
     </div>
+
+    {{/* The same calendar as the iframe above; its src parameter is this ID in base64. */}}
+    {{ $calendarId := "3e1c1a95c094afd4b8607287a4b4aeeef6757c6b3a8268c438510db283b53d5d@group.calendar.google.com" }}
+    {{ $feed := printf "calendar.google.com/calendar/ical/%s/public/basic.ics" (urlquery $calendarId) }}
+    {{ $outlookQuery := printf "url=%s&name=DRNA%%20Events" (printf "https://%s" $feed | urlquery) }}
+    {{ $button := "block px-6 py-3 rounded-md bg-dark-green text-white text-center no-underline" }}
+    <section class="px-4 my-8 space-y-4 text-base" aria-labelledby="subscribe-heading">
+        <h2 id="subscribe-heading" class="text-center text-xl sm:text-2xl">Add our events to your calendar</h2>
+
+        <p>Subscribe once and new events and changes will show up in your own calendar. Updates can take a day or so to
+            appear.</p>
+
+        <ul class="grid gap-4 sm:grid-cols-2">
+            <li><a class="{{ $button }}"
+                    href="{{ printf "https://calendar.google.com/calendar/render?cid=%s" (urlquery $calendarId) | safeURL }}">Google Calendar</a></li>
+            <li><a class="{{ $button }}" href="{{ printf "webcal://%s" $feed | safeURL }}">Apple Calendar</a></li>
+            <li><a class="{{ $button }}"
+                    href="{{ printf "https://outlook.live.com/calendar/0/addfromweb?%s" $outlookQuery | safeURL }}">Outlook.com (personal)</a></li>
+            <li><a class="{{ $button }}"
+                    href="{{ printf "https://outlook.office.com/calendar/0/addfromweb?%s" $outlookQuery | safeURL }}">Microsoft 365 (work or school)</a></li>
+        </ul>
+
+        <p>For Google Calendar, use a web browser on a computer. The Google Calendar phone app can't add new
+            calendars. For Outlook.com, sign in to your account before using the button.</p>
+
+        <p>Using another app, or did a button not work? Copy the address of this
+            <a href="{{ printf "https://%s" $feed | safeURL }}">calendar feed (.ics)</a> and paste it where your app
+            offers to subscribe to a calendar or add one from the web. Opening the link instead downloads a one-time
+            copy that won't update.</p>
+    </section>
 </div>
 {{ end }}
