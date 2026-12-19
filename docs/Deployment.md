@@ -19,6 +19,12 @@ This token, which is stored in Secret Manager in the GCP project, has fairly bro
 
 The token was manually and stored into Secret Manager by @mdjnewman.
 
+### Analytics
+
+[CloudFlare Web Analytics](https://developers.cloudflare.com/web-analytics/) is enabled for `dunningnatural.org`. CloudFlare adds its script to each page as it is served, so there is no trace of it in this repository or in Terraform. Don't add the script to the templates as well, as only one copy can be used per page.
+
+To see the numbers, open **Web Analytics** in the CloudFlare dashboard. It shows page views and visits by page, device type, country and referrer for the last six months, without using cookies. It can't count clicks, so it shows how often the audio tour page is opened but not which stops are played. Visitors using an ad blocker are not counted.
+
 ## Google Cloud
 
 GCP usage is fairly limited at the moment, really only for:
