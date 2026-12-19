@@ -28,6 +28,9 @@
 
 
 
+    {{/* Keeps the white menu readable: 4.5:1 even over a pure white part of a photo */}}
+    <div class="absolute inset-x-0 top-0 h-20 bg-linear-to-b from-black/40 from-50% to-transparent"></div>
+
     {{ $image := resources.Get "images/drna-logo-round.png" }}
     {{- $image_sizes := slice "50" "75" "100" "150" "200" -}}
     {{- $image_quality := "Lanczos" -}}
@@ -55,7 +58,8 @@
             src="{{- $fallback_image.RelPermalink -}}"
     />
 
-    <div class="absolute inset-0 flex items-center justify-center uppercase text-center text-2xl sm:text-4xl lg:text-6xl">
+    {{/* A title with a subtitle is tall enough to reach the logo on phones, so start it lower */}}
+    <div class="absolute inset-0 flex items-center justify-center uppercase text-center text-2xl sm:text-4xl lg:text-6xl {{ with .Param "subtitle" }}pt-12 md:pt-0{{ end }}">
         <h1 class="grow">{{ .Title }}<br><span class="capitalize text-xl sm:text-2xl lg:text-4xl">{{ .Param "subtitle" }}</span> </h1>
     </div>
     {{ partial "menu.html" (dict "page" .) }}
