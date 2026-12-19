@@ -1,0 +1,48 @@
+# Scans the Terraform files for misconfigurations. Findings are reported under
+# Security > Code scanning; they don't fail this job.
+
+name: trivy
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  schedule:
+    - cron: '20 7 * * 5'
+  workflow_dispatch:
+
+jobs:
+  trivy:
+    name: Scan Terraform with Trivy
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
+
+    steps:
+      - name: Clone repo
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      # Keep this pinned to a full commit SHA: tags of this action were hijacked
+      # in March 2026 (GHSA-69fq-xp46-6x23).
+      - name: Run Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          # Dependabot updates the action, but not this version. Update it by hand.
+          version: v0.77.0
+          scan-type: config
+          # Scanning from the root gives alerts the right path (deployment/...)
+          scan-ref: .
+          format: sarif
+          output: trivy.sarif
+          cache: 'false'
+        env:
+          TRIVY_MISCONFIG_SCANNERS: terraform
+
+      - name: Upload SARIF file
+        uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
+        with:
+          sarif_file: trivy.sarif

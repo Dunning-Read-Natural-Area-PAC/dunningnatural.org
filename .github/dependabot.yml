@@ -5,6 +5,14 @@
 
 version: 2
 updates:
+  # Only the actions pinned to a commit SHA. The others follow major version tags.
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    allow:
+      - dependency-name: "aquasecurity/trivy-action"
+      - dependency-name: "github/codeql-action*"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
