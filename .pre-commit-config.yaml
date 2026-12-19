@@ -1,0 +1,44 @@
+# The one list of lint checks, with their versions. CI runs this same file (see
+# .github/workflows/lint.yml), so a local run and CI can't disagree.
+# Dependabot updates the `rev` lines. Terraform's version is in .tool-versions.
+repos:
+  - repo: local
+    hooks:
+      - id: terraform-fmt
+        name: terraform fmt (to fix, run "terraform fmt -recursive")
+        language: system
+        entry: terraform fmt -check -diff -recursive
+        files: \.(tf|tfvars)$
+        pass_filenames: false
+      - id: terraform-validate
+        name: terraform validate
+        language: system
+        # -backend=false: no state and no credentials needed.
+        entry: >-
+          bash -c 'terraform -chdir=deployment init -backend=false -input=false -lockfile=readonly
+          && terraform -chdir=deployment validate'
+        files: ^deployment/.*\.(tf|tfvars|hcl)$
+        pass_filenames: false
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+      - id: ruff-format
+        # By default this also formats code blocks in Markdown, i.e. site content.
+        types_or: [python]
+
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.12.0.1
+    hooks:
+      - id: shellcheck
+
+  # Wrapper that downloads the official actionlint binary and checks its hash.
+  # actionlint's own hook needs a recent Go toolchain on every machine.
+  - repo: https://github.com/Mateusz-Grzelinski/actionlint-py
+    rev: 805f85e558841bf4d852335e036b33d2b26be1cc # frozen: v1.7.12.25
+    hooks:
+      - id: actionlint
+        # actionlint runs these only if they happen to be installed, which would
+        # give different results on different machines.
+        args: ["-shellcheck=", "-pyflakes="]

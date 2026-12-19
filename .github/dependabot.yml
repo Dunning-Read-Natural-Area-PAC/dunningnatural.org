@@ -17,3 +17,11 @@ updates:
     directory: "deployment/"
     schedule:
       interval: "weekly"
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      lint-tools:
+        patterns:
+          - "*"
