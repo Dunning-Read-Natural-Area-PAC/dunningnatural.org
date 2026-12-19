@@ -10,4 +10,4 @@ CLOUDFLARE_API_TOKEN=$(gcloud \
     secrets versions access latest \
     --secret=cloudflare_api_token)
 
-echo $CLOUDFLARE_API_TOKEN
+echo "$CLOUDFLARE_API_TOKEN"
