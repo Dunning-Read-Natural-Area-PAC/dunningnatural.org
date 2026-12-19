@@ -1,12 +1,10 @@
 {{- $image_sizes := slice "420" "789" "1019" "1430" "2048" -}}
 {{- $image_quality := "Lanczos" -}}
 {{- $alt := .Text -}}
-{{- $label := .Text -}}
 {{- $caption := "" -}}
 {{- $attributes := .Attributes -}}
 {{- if ne .Title "" -}}
   {{- $caption = .Title | $.Page.RenderString -}}
-  {{- $label = $caption -}}
 {{- end -}}
 {{- $image := .Page.Resources.GetMatch .Destination -}}
 {{- if and (not $image) .Page.File -}}
@@ -22,10 +20,9 @@
     {{- $image_height = math.Floor (math.Div $image_height 2) -}}
   {{- end -}}
   {{- $fallback_image := ($image.Resize (print "789x jpg " $image_quality)) -}}
-<figure role="figure" aria-label="{{- $label | plainify -}}" class="{{ $attributes.class }}">
+<figure class="{{ $attributes.class }}">
   <img
-    alt="{{- $caption | markdownify | plainify -}}"
-    title="{{- $label | plainify -}}"
+    alt="{{- $alt | plainify -}}"
     width="{{- $image_width -}}"
     height="{{- $image_height -}}"
     {{- if (or (strings.HasSuffix $image ".gif") (strings.HasSuffix $image ".svg")) -}}
@@ -57,7 +54,8 @@
       loading="lazy"
     {{- end -}}
   />
-  </a>
-  <figcaption>{{- $caption -}}</figcaption>
+  {{- with $caption }}
+  <figcaption>{{- . -}}</figcaption>
+  {{- end }}
 </figure>
 {{- end -}}

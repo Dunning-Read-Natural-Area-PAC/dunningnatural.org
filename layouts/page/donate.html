@@ -36,10 +36,20 @@
                             hosted_button_id: 'BQMP46SVGE3GN',
                             image: {
                                 src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif',
-                                alt: 'Donate with PayPal button',
+                                alt: 'Donate with PayPal',
                                 title: 'PayPal - The safer, easier way to pay online!',
                             }
                         }).render('#donate-button');
+
+                        // PayPal renders a clickable <img>, which can't be reached by keyboard.
+                        const paypalButton = document.querySelector('#donate-button img');
+                        paypalButton.tabIndex = 0;
+                        paypalButton.setAttribute('role', 'button');
+                        paypalButton.addEventListener('keydown', (e) => {
+                            if (e.key !== 'Enter' && e.key !== ' ') return;
+                            e.preventDefault();
+                            paypalButton.click();
+                        });
                     </script>
                 </div>
 
