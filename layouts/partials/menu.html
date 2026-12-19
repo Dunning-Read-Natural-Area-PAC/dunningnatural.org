@@ -1,7 +1,7 @@
 {{- $page := .page }}
 
 <nav class="absolute top-0 right-0 uppercase list-none p-3 w-full flex justify-end">
-  <div class="hidden md:block">
+  <div class="hidden lg:block">
     <ul class="list-none text-white">
       {{- range site.Menus.main }}
         <li class="inline p-3">
@@ -12,7 +12,7 @@
     </ul>
   </div>
 
-  <details class="w-full md:hidden">
+  <details class="w-full lg:hidden">
     <summary class="block w-fit ml-auto p-3 -m-3 cursor-pointer">
       <i class="fa-solid fa-bars fa-lg" aria-hidden="true"></i>
       <span class="sr-only">Menu</span>
