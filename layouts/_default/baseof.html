@@ -5,10 +5,11 @@
     {{ block "pagehead" . }}{{ end }}
 </head>
 <body class="bg-light-green text-green">
+  <a href="#main" class="absolute left-0 -top-20 focus:top-0 z-50 p-3 bg-white">Skip to main content</a>
   <header class="mb-5">
     {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
   </header>
-  <main>
+  <main id="main" tabindex="-1">
     {{ block "main" . }}{{ end }}
   </main>
   {{ block "footer" . }}{{ partial "footer.html" . }}{{ end }}

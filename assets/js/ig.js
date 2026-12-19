@@ -27,7 +27,7 @@ function getInstagramFeed() {
 
                 const postImage = document.createElement('img');
                 postImage.src = post.media_url;
-                postImage.alt = post.caption;
+                postImage.alt = post.caption || 'Instagram post';
 
                 postDiv.appendChild(postLink);
                 postLink.appendChild(postImage);
