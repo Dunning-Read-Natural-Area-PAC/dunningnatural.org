@@ -1,5 +1,7 @@
+{{- /* Hidden while the folded menu is open: that menu covers it, and has the same links */ -}}
+{{- $hide := cond (eq site.Language.Lang "en") "max-lg:[header:has(details[open])_&]:invisible" "max-2xl:[header:has(details[open])_&]:invisible" -}}
 {{- with partial "language-links.html" . -}}
-<nav class="px-4" aria-label="{{ i18n "languages" }}">
+<nav class="px-4 {{ $hide }}" aria-label="{{ i18n "languages" }}">
   <ul class="list-none flex flex-wrap justify-center text-sm">
     {{- range . }}
     <li class="p-3">

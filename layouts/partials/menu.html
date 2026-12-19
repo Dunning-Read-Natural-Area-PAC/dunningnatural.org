@@ -1,7 +1,9 @@
 {{- $page := .page }}
+{{- $english := eq site.Language.Lang "en" }}
+{{- /* The translated menus are longer and would run into the logo, so they stay folded up to a wider screen */}}
 
 <nav class="absolute top-0 right-0 uppercase list-none p-3 w-full flex justify-end">
-  <div class="hidden lg:block">
+  <div class="hidden {{ if $english }}lg:block{{ else }}2xl:block{{ end }}">
     <ul class="list-none text-white">
       {{- range partial "menu-entries.html" $page }}
         <li class="inline p-3">
@@ -12,7 +14,7 @@
     </ul>
   </div>
 
-  <details class="w-full lg:hidden">
+  <details class="w-full {{ if $english }}lg:hidden{{ else }}2xl:hidden{{ end }}">
     <summary class="block w-fit ml-auto p-3 -m-3 cursor-pointer">
       <svg width="18" height="24" viewBox="0 0 18 24" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M1.5 6h15M1.5 12h15M1.5 18h15"/></svg>
       <span class="sr-only">{{ i18n "menu_label" }}</span>
