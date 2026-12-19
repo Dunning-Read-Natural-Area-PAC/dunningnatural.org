@@ -10,7 +10,7 @@ draft = false
 
 ## Our Mission   ## { class="p-1 text-center text-xl sm:text-2xl lg:text-4xl" }
 
-The Dunning Read Natural Area Park Advisory Council (PAC) is volunteer group of passionate community members. The group's mission is to support the Chicago Park District in restoring and preserving this natural area to provide a quality habitat for diverse native plants and wildlife as well as opportunities for access, education, and recreation for the entire community.
+The Dunning Read Natural Area Park Advisory Council is a volunteer group of passionate community members. The group's mission is to support the Chicago Park District in restoring and preserving this natural area to provide a quality habitat for diverse native plants and wildlife as well as opportunities for access, education, and recreation for the entire community.
 
 ## Our Board   ## { class="p-1 text-center text-xl sm:text-2xl lg:text-4xl" }
 
@@ -29,7 +29,7 @@ Are you interested in getting involved or being added to our email list? Want to
 
 ## Community   ## { class="p-1 text-center text-xl sm:text-2xl lg:text-4xl" }
 
-The Dunning Read Natural Area PAC is part of a thriving Northwest side community, and over the years, numerous local stakeholders have contributed to the betterment of the natural area. We collaborate with the following partners whenever possible, and are appreciative of their contributions to the site:
+The Dunning Read Natural Area Park Advisory Council is part of a thriving Northwest side community, and over the years, numerous local stakeholders have contributed to the betterment of the natural area. We collaborate with the following partners whenever possible, and are appreciative of their contributions to the site:
 
 {{< class "text-center" >}}
 
