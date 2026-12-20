@@ -68,9 +68,9 @@ weight = 60
     languageName = 'Español'
     languageCode = 'es'
     weight = 2
-    disabled = true
+    disabled = false
   [languages.pl]
     languageName = 'Polski'
     languageCode = 'pl'
     weight = 3
-    disabled = true
+    disabled = false
