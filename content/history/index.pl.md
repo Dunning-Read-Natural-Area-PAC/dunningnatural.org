@@ -17,7 +17,7 @@ To wyjątkowa oaza w środku miasta, z otwartą przestrzenią i ścieżkami dost
 ![Historyczne zdjęcie lotnicze tego terenu](aerial.jpg)
 {class="p-5 float-none sm:float-left w-full sm:w-1/2"}
 
-Pierwotnie tereny te zamieszkiwały rdzenne ludy, w tym Czipewejowie i Potawatomi. Po wojnie Czarnego Jastrzębia (Black Hawk War) w 1832 roku ziemię nabył człowiek o nazwisku Peter Ludby. Nieco ponad dziesięć lat później sprzedał ją hrabstwu Cook. Przez wiele lat hrabstwo prowadziło tu szpital psychiatryczny, znany jako Dunning Asylum, oraz przytułek dla ubogich. W 1970 roku wybudowano Chicago-Read Mental Health Center.
+Pierwotnie tereny te zamieszkiwały rdzenne ludy, w tym Czipewejowie i Potawatomi. Około 1839 roku, kilka lat po wojnie Czarnego Jastrzębia (Black Hawk War) z 1832 roku, objął tę ziemię w posiadanie człowiek o nazwisku Peter Ludby. W 1851 roku sprzedał 160 akrów (około 65 hektarów) hrabstwu Cook. Przez wiele lat hrabstwo prowadziło tu szpital psychiatryczny, znany jako Dunning Asylum, oraz przytułek dla ubogich. W 1970 roku wybudowano Chicago-Read Mental Health Center.
 
 Dziś okolica jest gęsto zabudowana, a otwarta przestrzeń, która pozostała, istnieje dzięki grupie oddanych mieszkańców. W 2005 roku koalicja obrońców otwartych przestrzeni, w tym okoliczni mieszkańcy i organizacje takie jak Austin-Irving Community Council, Northwest Concerned Citizens i Friends of the Parks, doprowadziła do tego, że stan oficjalnie uznał to miejsce za obszar chroniony. Dzięki temu lasy i mokradła objęto ochroną jako siedlisko przyrodnicze i miejsce dostępne dla wszystkich.
 

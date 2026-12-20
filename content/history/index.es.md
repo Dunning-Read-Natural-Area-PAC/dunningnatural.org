@@ -17,7 +17,7 @@ El lugar es un oasis único en medio de la ciudad, con espacios abiertos y sende
 ![Fotografía aérea histórica del área](aerial.jpg)
 {class="p-5 float-none sm:float-left w-full sm:w-1/2"}
 
-Originalmente, en esta zona vivían pueblos indígenas, entre ellos los chippewa y los potawatomi. Después de la guerra de Halcón Negro (Black Hawk War) de 1832, un hombre llamado Peter Ludby adquirió las tierras. Poco más de una década después, las vendió al condado de Cook. Durante muchos años, el condado usó el lugar como hospital psiquiátrico, conocido como Dunning Asylum, y como asilo para pobres. En 1970 se construyó el Chicago-Read Mental Health Center.
+Originalmente, en esta zona vivían pueblos indígenas, entre ellos los chippewa y los potawatomi. Hacia 1839, varios años después de la guerra de Halcón Negro (Black Hawk War) de 1832, un hombre llamado Peter Ludby tomó posesión de las tierras. En 1851, vendió 160 acres (unas 65 hectáreas) al condado de Cook. Durante muchos años, el condado usó el lugar como hospital psiquiátrico, conocido como Dunning Asylum, y como asilo para pobres. En 1970 se construyó el Chicago-Read Mental Health Center.
 
 Hoy los alrededores están muy urbanizados, y el espacio abierto que queda existe gracias a un grupo de vecinos apasionados. En 2005, una coalición de defensores de los espacios abiertos, que incluía a residentes locales y a grupos como Austin-Irving Community Council, Northwest Concerned Citizens y Friends of the Parks, logró con su campaña que el estado designara oficialmente el lugar como área de conservación. Esta designación protegió los bosques y humedales como hábitat y para el uso público.
 
