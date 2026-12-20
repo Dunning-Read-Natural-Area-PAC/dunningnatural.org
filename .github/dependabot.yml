@@ -11,6 +11,7 @@ updates:
     schedule:
       interval: "monthly"
     allow:
+      - dependency-name: "actions/checkout"
       - dependency-name: "aquasecurity/trivy-action"
       - dependency-name: "github/codeql-action*"
   - package-ecosystem: "npm"
