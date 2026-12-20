@@ -49,8 +49,22 @@ jobs:
           echo "::add-mask::$CLOUDFLARE_API_TOKEN"
           echo "cloudflare-api-token=${CLOUDFLARE_API_TOKEN}" >> "$GITHUB_OUTPUT"
       - name: Publish to Cloudflare Pages
+        id: deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ steps.set-cf-secret.outputs.cloudflare-api-token }}
           accountId: "441225c17ffd0facfc5a66f2ee0f45ac"
           command: pages deploy public --project-name=dunningnatural-pages
+      - name: Summarise deployment
+        env:
+          DEPLOYMENT_URL: ${{ steps.deploy.outputs.deployment-url }}
+          PAGES_ENVIRONMENT: ${{ steps.deploy.outputs.pages-environment }}
+          COMMIT_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          {
+            echo "### Site built and deployed to Cloudflare Pages"
+            echo
+            echo "- **URL:** <${DEPLOYMENT_URL}>"
+            echo "- **Environment:** ${PAGES_ENVIRONMENT}"
+            echo "- **Commit:** ${COMMIT_SHA}"
+          } >> "$GITHUB_STEP_SUMMARY"
