@@ -18,6 +18,7 @@ HUGO_LANGUAGES_ES_DISABLED=false HUGO_LANGUAGES_PL_DISABLED=false npm run build
 
 - Page text: the `.es.md` and `.pl.md` files next to each English page in `content/`.
 - Menus, buttons and other short text: `i18n/es.toml` and `i18n/pl.toml`.
+- The prompt that English pages show when a visitor's browser prefers Spanish or Polish: `available_prompt` in `hugo.toml`.
 
 When you change English text, change the same text in the other two languages.
 

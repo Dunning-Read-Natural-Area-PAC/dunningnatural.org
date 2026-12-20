@@ -69,8 +69,12 @@ weight = 60
     languageCode = 'es'
     weight = 2
     disabled = false
+    [languages.es.params]
+      available_prompt = 'Esta página está disponible en español'
   [languages.pl]
     languageName = 'Polski'
     languageCode = 'pl'
     weight = 3
     disabled = false
+    [languages.pl.params]
+      available_prompt = 'Ta strona jest dostępna po polsku'
