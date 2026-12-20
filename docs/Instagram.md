@@ -22,4 +22,4 @@ To set it when posting, look for "Write alt text" in the advanced/accessibility 
 
 For a flyer, include the details written on it (what, when and where), since a screen reader can't read text inside an image.
 
-Changes can take an hour to show up, as the list of posts is cached.
+Changes can take an hour to show up, as the list of posts is cached. For someone who has visited the site recently, it can be up to four hours.
