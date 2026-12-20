@@ -2,6 +2,7 @@
   One expandable transcript per tour stop, read from content/tour/transcripts/<marker id>.md.
   Set "reviewed = true" in a transcript once someone has checked it against the recording;
   until then it carries a notice.
+  Set "correction" to show a note above a transcript whose recording has a factual mistake.
 */ -}}
 {{- $page := . -}}
 {{- $data := .Resources.Get "data.json" | transform.Unmarshal -}}
@@ -14,6 +15,9 @@
         <div class="space-y-4 py-2">
             {{- if not .Params.reviewed }}
             <p><em>This transcript was made by a computer and has not been checked against the recording yet. It may contain mistakes.</em></p>
+            {{- end }}
+            {{- with .Params.correction }}
+            <p><strong>Correction:</strong> {{ . }}</p>
             {{- end }}
             {{ .Content }}
         </div>
