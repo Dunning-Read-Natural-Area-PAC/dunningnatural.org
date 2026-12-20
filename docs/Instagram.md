@@ -13,3 +13,13 @@ This site uses:
 - `functions/recent-instagram-posts.js` is then run as a CloudFlare Pages Function, which exposes JSON for recent posts at https://dunningnatural.org/recent-instagram-posts
 
 The infrastructure related to this is at `deployment/instagram_secret.tf`. The Google Cloud Function which refreshes the token and stores the new value in CloudFlare is at `drna_instagram_feed/token_refresh`.
+
+## Alt text
+
+The feed on the home page uses the alt text set on each Instagram post to describe the photo to people using screen readers. If a post has none, they only hear its date and the start of its caption.
+
+To set it when posting, look for "Write alt text" in the advanced/accessibility settings. It can be added to older posts too: edit the post, then choose "Edit alt text" on the photo. In a post with several photos, the website shows the first one, so that's the one that matters here.
+
+For a flyer, include the details written on it (what, when and where), since a screen reader can't read text inside an image.
+
+Changes can take an hour to show up, as the list of posts is cached.

@@ -1,5 +1,19 @@
+const BASIC_FIELDS = "id,caption,media_type,media_url,permalink,timestamp"
+// On an album, alt text is set on each photo rather than on the post
+const FIELDS_WITH_ALT_TEXT = BASIC_FIELDS + ",alt_text,children{alt_text}"
+
+function fetchMedia(accessToken, fields) {
+    return fetch(`https://graph.instagram.com/v22.0/me/media?fields=${encodeURIComponent(fields)}&access_token=${accessToken}`)
+}
+
 async function getInstagramFeed(accessToken) {
-    var response = await fetch(`https://graph.instagram.com/v22.0/me/media?fields=id,caption,media_type,media_url,permalink,timestamp&access_token=${accessToken}`)
+    var response = await fetchMedia(accessToken, FIELDS_WITH_ALT_TEXT)
+
+    if (!response.ok) {
+        // Alt text is worth having, but not worth losing the whole feed over
+        console.warn("Request including alt text failed, retrying without it. Response code " + response.status + ". Body: " + await response.text())
+        response = await fetchMedia(accessToken, BASIC_FIELDS)
+    }
 
     var body = await response.text()
 
@@ -7,7 +21,12 @@ async function getInstagramFeed(accessToken) {
         throw ("Issue fetching from Instagram. Response code " + response.status + ". Body: " + JSON.stringify(body))
     }
 
-    return JSON.parse(body).data.slice(0, 15)
+    return JSON.parse(body).data.slice(0, 15).map(withAltText)
+}
+
+// The feed shows an album's first photo, so use that photo's alt text
+function withAltText({ children, ...post }) {
+    return { ...post, alt_text: post.alt_text || children?.data?.[0]?.alt_text }
 }
 
 function cache_headers() {

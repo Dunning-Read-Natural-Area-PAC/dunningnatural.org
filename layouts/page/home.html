@@ -3,8 +3,12 @@
     {{ .Content }}
 </section>
 
-<section class="flex overflow-x-auto mx-3 md:mx-6 h-44 md:h-56">
-    <div id="ig-feed" class="flex flex-nowrap min-h-32 items-center"></div>
+<section id="ig-feed-section" aria-labelledby="ig-feed-heading">
+    <h2 id="ig-feed-heading" class="sr-only">Recent Instagram posts</h2>
+    <div class="flex overflow-x-auto mx-3 md:mx-6 h-44 md:h-56">
+        {{/* Safari drops list semantics from unstyled lists unless the role is explicit */}}
+        <ul id="ig-feed" role="list" class="flex flex-nowrap min-h-32 items-center"></ul>
+    </div>
 </section>
 
 <section class="footer-image">
