@@ -42,3 +42,16 @@ GitHub Actions has the ability to read these resources (mostly through the premi
 GitHub Actions workflows build the static site and update infrastructure.
 
 If changes to the infrastructure are required, this needs to be approved by someone listed as a reviewer on the `Infra - Prod` environment.
+
+### Dependency updates
+
+Dependabot opens pull requests for new versions once they are 7 days old. Security updates don't wait. The [`dependabot-auto-merge`](../.github/workflows/dependabot-auto-merge.yml) workflow approves them and turns on auto-merge, so GitHub merges them, major versions included, once the required checks pass.
+
+These merges don't start a deployment. Instead, the site and the Instagram function are deployed every Monday. Terraform provider updates take effect the next time the infrastructure is deployed.
+
+Some need a person to merge them:
+
+- updates to GitHub Actions, as GitHub doesn't let a workflow's built-in token merge changes to workflow files. These come as one pull request a month.
+- any where a required check failed, or where someone other than Dependabot pushed to the branch.
+
+Actions are pinned to a full commit SHA, with the version in a comment. Dependabot updates both.

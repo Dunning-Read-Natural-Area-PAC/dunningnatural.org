@@ -1,0 +1,27 @@
+name: dependabot-auto-merge
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    name: Enable auto-merge
+    # The built-in token can't merge changes to workflow files
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]'
+      && github.actor == 'dependabot[bot]'
+      && !startsWith(github.head_ref, 'dependabot/github_actions/')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_URL: ${{ github.event.pull_request.html_url }}
+    steps:
+      - run: gh pr review --approve "$PR_URL"
+      - run: gh pr merge --auto --squash "$PR_URL"

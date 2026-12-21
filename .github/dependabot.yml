@@ -5,31 +5,40 @@
 
 version: 2
 updates:
-  # Only the actions pinned to a commit SHA. The others follow major version tags.
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
       interval: "monthly"
-    allow:
-      - dependency-name: "actions/checkout"
-      - dependency-name: "aquasecurity/trivy-action"
-      - dependency-name: "github/codeql-action*"
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "pip"
     directory: "drna_instagram_feed/token_refresh/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "terraform"
     directory: "deployment/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
   - package-ecosystem: "pre-commit"
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     groups:
       lint-tools:
         patterns:
