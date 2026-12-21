@@ -15,6 +15,11 @@ pageRef = '/history'
 weight = 20
 
 [[menus.main]]
+name = 'Map'
+pageRef = '/map'
+weight = 25
+
+[[menus.main]]
 name = 'Who we are'
 pageRef = '/about'
 weight = 30
@@ -44,7 +49,7 @@ weight = 60
     source = "static"
     target = "static"
 
-  # Leaflet, for the audio tour map, comes from npm (see package.json)
+  # Leaflet, for the visitor map and audio tour, comes from npm (see package.json)
   [[module.mounts]]
     source = "node_modules/leaflet/dist"
     target = "static/vendor/leaflet"
