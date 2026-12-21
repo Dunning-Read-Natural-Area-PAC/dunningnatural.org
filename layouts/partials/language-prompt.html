@@ -1,0 +1,20 @@
+{{- /* On an English page, offers the Spanish or Polish version to visitors whose browser prefers that language.
+       The script runs before the page is drawn, so nothing jumps. Without it the prompt stays hidden. */ -}}
+{{- if and (eq site.Language.Lang "en") .IsTranslated -}}
+{{- $langs := slice "en" -}}
+<div id="language-prompt" class="bg-dark-green text-center max-md:[header:has(details[open])_&]:invisible">
+  {{- range .Translations }}
+  {{- $langs = $langs | append .Language.Lang }}
+  <a class="block p-3 text-white" lang="{{ .Language.Lang }}" hreflang="{{ .Language.Lang }}" href="{{ .RelPermalink }}" hidden>{{ .Site.Params.available_prompt }}</a>
+  {{- end }}
+</div>
+<script>
+  {
+    // The visitor's most preferred language out of those this page is in
+    const available = {{ $langs }};
+    const preferred = navigator.languages.map((l) => l.split("-")[0].toLowerCase()).find((l) => available.includes(l));
+    const prompt = document.querySelector(`#language-prompt [lang="${preferred}"]`);
+    if (prompt) prompt.hidden = false;
+  }
+</script>
+{{- end -}}
