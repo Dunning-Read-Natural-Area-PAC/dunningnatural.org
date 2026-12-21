@@ -41,11 +41,17 @@ GitHub Actions has the ability to read these resources (mostly through the premi
 
 GitHub Actions workflows build the static site and update infrastructure.
 
+The site is built and deployed by separate jobs. The build runs code from many npm packages, so it has no access to the CloudFlare token or GCP. Only the deploy job does, and Wrangler is the only npm package it runs.
+
+`Build site` and `Deploy site` must both be required checks on `main`. GitHub counts a skipped job as passed, and `Deploy site` is skipped when the build fails.
+
 If changes to the infrastructure are required, this needs to be approved by someone listed as a reviewer on the `Infra - Prod` environment.
 
 ### Dependency updates
 
 Dependabot opens pull requests for new versions once they are 7 days old. Security updates don't wait. The [`dependabot-auto-merge`](../.github/workflows/dependabot-auto-merge.yml) workflow approves them and turns on auto-merge, so GitHub merges them, major versions included, once the required checks pass.
+
+Dependabot's pull requests are built but not deployed, so they have no preview site. This keeps new package versions away from our credentials until they're merged.
 
 These merges don't start a deployment. Instead, the site and the Instagram function are deployed every Monday. Terraform provider updates take effect the next time the infrastructure is deployed.
 
