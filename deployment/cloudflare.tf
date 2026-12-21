@@ -29,6 +29,15 @@ resource "cloudflare_pages_project" "dunningnatural-pages" {
       }
     }
   }
+
+  lifecycle {
+    # `wrangler pages deploy` sets this to a hash of wrangler.toml on every site
+    # deploy, so without this every plan would try to remove it.
+    ignore_changes = [
+      deployment_configs.preview.wrangler_config_hash,
+      deployment_configs.production.wrangler_config_hash,
+    ]
+  }
 }
 
 resource "cloudflare_zone" "dunningnatural_zone" {
