@@ -46,8 +46,8 @@ map.on('locationfound', (e) => {
     var radiusft = Number(radius * 3.28084).toFixed(0);
 
     var myIcon = L.divIcon({
-        className: 'fa fa-solid fa-location-dot fa-2xl',
-        iconSize: [20, 20],
+        className: 'here-marker',
+        iconSize: [18, 18],
     });
 
     currentLocationMarker = L.marker(e.latlng, { icon: myIcon }).addTo(map).bindPopup("You are within " + radiusft + " ft.");
