@@ -49,7 +49,7 @@ If changes to the infrastructure are required, this needs to be approved by some
 
 ### Dependency updates
 
-Dependabot opens pull requests for new versions once they are 7 days old. Security updates don't wait. The [`dependabot-auto-merge`](../.github/workflows/dependabot-auto-merge.yml) workflow approves them and turns on auto-merge, so GitHub merges them, major versions included, once the required checks pass.
+Dependabot opens pull requests for new versions once they are 7 days old. Security updates don't wait. The [`dependabot-auto-merge`](../.github/workflows/dependabot-auto-merge.yml) workflow turns on auto-merge, so GitHub merges them, major versions included, once the required checks pass.
 
 Dependabot's pull requests are built but not deployed, so they have no preview site. This keeps new package versions away from our credentials until they're merged.
 
@@ -58,6 +58,6 @@ These merges don't start a deployment. Instead, the site and the Instagram funct
 Some need a person to merge them:
 
 - updates to GitHub Actions, as GitHub doesn't let a workflow's built-in token merge changes to workflow files. These come as one pull request a month.
-- any where a required check failed, or where someone other than Dependabot pushed to the branch.
+- any where a required check failed.
 
 Actions are pinned to a full commit SHA, with the version in a comment. Dependabot updates both.

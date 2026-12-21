@@ -23,5 +23,4 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       PR_URL: ${{ github.event.pull_request.html_url }}
     steps:
-      - run: gh pr review --approve "$PR_URL"
       - run: gh pr merge --auto --squash "$PR_URL"
