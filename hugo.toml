@@ -39,6 +39,17 @@ weight = 60
     extended = true
     min = "0.118.2"
 
+  # Adding any mount replaces Hugo's default one for static, so it's listed again here
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+
+  # Leaflet, for the audio tour map, comes from npm (see package.json)
+  [[module.mounts]]
+    source = "node_modules/leaflet/dist"
+    target = "static/vendor/leaflet"
+    includeFiles = ["leaflet.js", "leaflet.css", "images/**"]
+
 [markup]
   [markup.goldmark]
     [markup.goldmark.parser]
