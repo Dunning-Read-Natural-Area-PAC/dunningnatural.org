@@ -11,9 +11,12 @@ A single CloudFlare account holds:
 - a CloudFlare pages project that GitHub Actions deploys to
   - this pages project makes use of CloudFlare Pages Functions to enable fetching Instgram posts from the server side
 
-Access to this account is manual, or using the `drna-terraform` user API token that is created under @mdjnewman's user.
+Access to this account is manual, or using an API token. The Instagram function has its own (see [Instagram](Instagram.md)), and there are two others:
 
-This token, which is stored in Secret Manager in the GCP project, has fairly broad access to the account:
+- `drna-github-pages-deploy` publishes the site. It can only edit CloudFlare Pages. It belongs to the account rather than to a person, and is stored as the `CLOUDFLARE_PAGES_TOKEN` secret in GitHub Actions. To replace it, create another under **Manage account** > **Settings** > **Account API tokens** with just the Pages edit permission, update the secret, then delete the old token.
+- `drna-terraform` manages the infrastructure. It is a user API token created under @mdjnewman's user.
+
+The `drna-terraform` token, which is stored in Secret Manager in the GCP project, has fairly broad access to the account:
 
 ![A screenshot of the CloudFlare UI, showing the token has account-level edit access to CloudFlare Pages, account-level read access to Account Settings, and zone-level edit access to all zones.](drna-terraform-permissions.png)
 
@@ -29,7 +32,7 @@ To see the numbers, open **Web Analytics** in the CloudFlare dashboard. It shows
 
 GCP usage is fairly limited at the moment, really only for:
 
-- storing the CloudFlare token described above (which could have easily been a GHA environment secret); and
+- storing the `drna-terraform` CloudFlare token described above (which could have easily been a GHA environment secret); and
 - state storage for Terraform
 - periodically rotating the long-lived user access token for the Instagram Basic Display API.
 
@@ -41,7 +44,7 @@ GitHub Actions has the ability to read these resources (mostly through the premi
 
 GitHub Actions workflows build the static site and update infrastructure.
 
-The site is built and deployed by separate jobs. The build runs code from many npm packages, so it has no access to the CloudFlare token or GCP. Only the deploy job does, and Wrangler is the only npm package it runs.
+The site is built and deployed by separate jobs. The build runs code from many npm packages, so it has no credentials. The deploy job has a CloudFlare token that can only edit Pages, and Wrangler is the only npm package it runs. Neither job can use GCP.
 
 `Build site` and `Deploy site` must both be required checks on `main`. GitHub counts a skipped job as passed, and `Deploy site` is skipped when the build fails.
 
