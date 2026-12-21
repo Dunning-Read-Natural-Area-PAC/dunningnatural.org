@@ -23,3 +23,11 @@
 audio::-webkit-media-controls-panel {
     background-color: var(--color-green/40);
 }
+
+/* The visitor's position on the tour map */
+.here-marker {
+  border: 3px solid #fff;
+  border-radius: 999px;
+  background: #1F5FA8;
+  box-shadow: 0 0 0 2px #1F5FA8;
+}

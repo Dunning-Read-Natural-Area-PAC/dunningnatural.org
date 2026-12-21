@@ -3,6 +3,4 @@
 <meta name=description content="{{ .Description }}">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}</title>
 <link rel="icon" type="image/x-icon" href="/favicon.png">
-{{/* Deferred: it only draws a few icons, so it shouldn't hold up the first paint */}}
-<script src="https://kit.fontawesome.com/1e305c6fb8.js" crossorigin="anonymous" defer></script>
 {{ partialCached "head/css.html" . }}
