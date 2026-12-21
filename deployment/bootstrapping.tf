@@ -40,6 +40,9 @@ resource "google_project_service" "service" {
 # State storage
 #
 
+# Google already encrypts this bucket with keys it manages. A customer-managed
+# key would cost money, and losing it would make the state unreadable.
+#trivy:ignore:GCP-0066
 resource "google_storage_bucket" "tfstate" {
   name                        = "${data.google_client_config.current.project}-bucket-tfstate"
   force_destroy               = false
