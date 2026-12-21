@@ -12,5 +12,8 @@
     "rimraf": "^6.1.5",
     "tailwindcss": "^4.3.5",
     "wrangler": "^4.175.0"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
   }
 }

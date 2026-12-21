@@ -46,7 +46,8 @@
         sizes="(min-width: 800px) 50vw, 100vw"
         src="{{- $fallback_image.RelPermalink -}}"
     {{- end -}}
-    {{- if strings.Contains $image "featured" -}}
+    {{- /* The first image is often the largest thing in view when the page opens, so don't wait to load it */ -}}
+    {{- if or (strings.Contains $image "featured") (eq $.Ordinal 0) -}}
       loading="eager"
       decoding="sync"
     {{- else -}}

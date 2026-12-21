@@ -64,6 +64,14 @@ function getInstagramFeed() {
                 const postImage = document.createElement('img');
                 postImage.src = post.media_url;
                 postImage.alt = post.alt_text || '';
+                // Instagram only offers the full-size photo, so fetch each one as it's scrolled near.
+                // An image is 0x0 until it loads, which would put them all in view and load them all,
+                // so give it the 160px width it is shown at. The height is only a placeholder:
+                // once loaded, the photo keeps its own shape.
+                postImage.width = 160;
+                postImage.height = 160;
+                postImage.loading = 'lazy';
+                postImage.decoding = 'async';
 
                 postLink.append(postText, postImage);
                 postItem.appendChild(postLink);
