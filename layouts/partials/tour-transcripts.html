@@ -1,0 +1,27 @@
+{{- /*
+  One expandable transcript per tour stop, read from content/tour/transcripts/<marker id>.md.
+  Set "reviewed = true" in a transcript once someone has checked it against the recording;
+  until then it carries a notice.
+  Set "correction" to show a note above a transcript whose recording has a factual mistake.
+*/ -}}
+{{- $page := . -}}
+{{- $data := .Resources.Get "data.json" | transform.Unmarshal -}}
+<section class="max-w-screen-md mx-auto mt-8 px-4" aria-labelledby="transcripts">
+    <h2 class="p-1 text-center text-xl sm:text-2xl" id="transcripts">Transcripts</h2>
+    {{- range $i, $marker := $data.markers }}
+    {{- with $page.Resources.Get (printf "transcripts/%v.md" $marker.id) }}
+    <details class="py-2">
+        <summary class="cursor-pointer py-1">{{ add $i 1 }}. {{ $marker.popup }}</summary>
+        <div class="space-y-4 py-2">
+            {{- if not .Params.reviewed }}
+            <p><em>This transcript was made by a computer and has not been checked against the recording yet. It may contain mistakes.</em></p>
+            {{- end }}
+            {{- with .Params.correction }}
+            <p><strong>Correction:</strong> {{ . }}</p>
+            {{- end }}
+            {{ .Content }}
+        </div>
+    </details>
+    {{- end }}
+    {{- end }}
+</section>
