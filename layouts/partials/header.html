@@ -61,7 +61,7 @@
     {{/* A title with a subtitle is tall enough to reach the logo on phones, so start it
         lower there, and to run into it on small laptops, so make it smaller there */}}
     <div class="absolute inset-0 flex items-center justify-center uppercase text-center text-2xl sm:text-4xl {{ if .Param "subtitle" }}lg:text-5xl xl:text-6xl pt-12 md:pt-0{{ else }}lg:text-6xl{{ end }}">
-        <h1 class="grow">{{ .Title }}<br><span class="capitalize text-xl sm:text-2xl lg:text-4xl">{{ .Param "subtitle" }}</span> </h1>
+        <h1 class="grow">{{ .Title }}<br><span class="{{ if eq site.Language.Lang "en" }}capitalize{{ else }}normal-case{{ end }} text-xl sm:text-2xl lg:text-4xl">{{ .Param "subtitle" }}</span> </h1>
     </div>
     {{ partial "menu.html" (dict "page" .) }}
 </div>

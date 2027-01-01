@@ -1,0 +1,12 @@
+{{- /* This page in each language, or that language's home page if it is not translated. Empty while only English is on. */ -}}
+{{- $page := . -}}
+{{- $links := slice -}}
+{{- if gt (len site.Home.AllTranslations) 1 -}}
+  {{- range site.Home.AllTranslations -}}
+    {{- $lang := .Language.Lang -}}
+    {{- $target := . -}}
+    {{- range $page.AllTranslations }}{{ if eq .Language.Lang $lang }}{{ $target = . }}{{ end }}{{ end -}}
+    {{- $links = $links | append (dict "Lang" $lang "Name" .Language.LanguageName "URL" $target.RelPermalink "Current" (eq $lang site.Language.Lang)) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $links -}}

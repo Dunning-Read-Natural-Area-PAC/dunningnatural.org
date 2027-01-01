@@ -1,0 +1,16 @@
+{{- /* Hidden on phones while the folded menu is open, because that menu covers it */ -}}
+{{- with partial "language-links.html" . -}}
+<nav class="px-4 max-md:[header:has(details[open])_&]:invisible" aria-label="{{ i18n "languages" }}">
+  <ul class="list-none flex flex-wrap justify-center text-sm">
+    {{- range . }}
+    <li class="p-3">
+      {{- if .Current -}}
+      <span class="font-medium" aria-current="true">{{ .Name }}</span>
+      {{- else -}}
+      <a lang="{{ .Lang }}" hreflang="{{ .Lang }}" href="{{ .URL }}">{{ .Name }}</a>
+      {{- end -}}
+    </li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

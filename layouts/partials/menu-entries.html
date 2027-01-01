@@ -1,0 +1,23 @@
+{{- /*
+  The main menu for the current language. Pages that are not translated link to the English page and set InEnglish.
+  Menu names come from the i18n keys menu_<page>, such as menu_about, and fall back to the name in hugo.toml.
+*/ -}}
+{{- $english := .Sites.First -}}
+{{- $entries := slice -}}
+{{- range site.Menus.main -}}
+  {{- $url := .URL -}}
+  {{- $name := .Name -}}
+  {{- $inEnglish := false -}}
+  {{- if ne site.Language.Lang $english.Language.Lang -}}
+    {{- $name = i18n (printf "menu_%s" (strings.TrimPrefix "/" .PageRef)) | default .Name -}}
+    {{- $translated := site.GetPage .PageRef -}}
+    {{- if $translated -}}
+      {{- $url = $translated.RelPermalink -}}
+    {{- else -}}
+      {{- $url = ($english.GetPage .PageRef).RelPermalink -}}
+      {{- $inEnglish = true -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $entries = $entries | append (dict "URL" $url "Name" $name "InEnglish" $inEnglish) -}}
+{{- end -}}
+{{- return $entries -}}

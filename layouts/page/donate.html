@@ -6,27 +6,24 @@
 
                 {{/* Shown at most 128px tall, so twice that is plenty for sharp screens */}}
                 {{ $image := (resources.Get "images/drna-logo-round.png").Resize "256x webp" }}
-                <img width="{{ $image.Width }}" height="{{ $image.Height }}" alt="Logo for Dunning Read Natural Area Park Advisory Council, featuring silhouettes of a family, bird, butterfly, and flowers within a green circular design"
+                <img width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ i18n "drna_logo_alt" }}"
                     class="w-full min-h-[128px] max-h-[128px] object-contain" src="{{ $image.RelPermalink }}">
 
                 {{ $image := .Resources.Get "fotp-logo-badge-green-2025.png" }}
-                <img width="{{ $image.Width }}" height="{{ $image.Height }}" alt="Logo for Friends of the Parks showing three stylized people with raised arms forming the trunk and branches of a tree, with the text curved above the image."
+                <img width="{{ $image.Width }}" height="{{ $image.Height }}" alt="{{ i18n "fotp_logo_alt" }}"
                     class="w-full min-h-[128px] max-h-[128px] object-contain" src="{{ $image.RelPermalink }}">
 
             </div>
 
-            <h2 class="p-1 text-center text-xl sm:text-2xl lg:text-4xl">Donate to support the volunteer work of the
-                Dunning Read Natural Area Park Advisory Council</h2>
+            <h2 class="p-1 text-center text-xl sm:text-2xl lg:text-4xl">{{ i18n "donate_heading" }}</h2>
 
-            <p><a href="https://www.fotp.org/">Friends of the Parks</a>, a citywide park advocacy organization, serves
-                as fiscal sponsor to the Dunning Read Natural Area Park Advisory Council.</p>
+            <p>{{ i18n "donate_sponsor" | safeHTML }}</p>
 
-            <p>​​Friends of the Parks has championed Chicago's parks and open spaces. They work to preserve, protect,
-                and expand green spaces so that every community can thrive.</p>
+            <p>​​{{ i18n "donate_fotp" | safeHTML }}</p>
 
             <div class="flex flex-col items-center gap-4">
 
-                <p>Donate using PayPal:</p>
+                <p>{{ i18n "donate_paypal" }}</p>
 
                 <div id="donate-button-container">
                     <div id="donate-button" class="m-auto"></div>
@@ -36,9 +33,9 @@
                             env: 'production',
                             hosted_button_id: 'BQMP46SVGE3GN',
                             image: {
-                                src: 'https://www.paypalobjects.com/en_US/i/btn/btn_donateCC_LG.gif',
-                                alt: 'Donate with PayPal',
-                                title: 'PayPal - The safer, easier way to pay online!',
+                                src: 'https://www.paypalobjects.com/{{ i18n "paypal_locale" }}/i/btn/btn_donateCC_LG.gif',
+                                alt: '{{ i18n "donate_paypal_alt" }}',
+                                title: '{{ i18n "donate_paypal_title" }}',
                             }
                         }).render('#donate-button');
 
@@ -54,12 +51,11 @@
                     </script>
                 </div>
 
-                <p>Donate using Venmo:</p>
+                <p>{{ i18n "donate_venmo" }}</p>
 
                 <div>
                     <a class="block px-6 py-3 m rounded-md bg-dark-green text-white no-underline"
-                        style="background-color: #0077DA;" href="https://www.venmo.com/u/dunningnatural">Donate on
-                        Venmo</a>
+                        style="background-color: #0077DA;" href="https://www.venmo.com/u/dunningnatural">{{ i18n "donate_venmo_button" }}</a>
                 </div>
             </div>
 

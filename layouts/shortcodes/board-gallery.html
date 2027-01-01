@@ -17,52 +17,52 @@
         {{ $image := .Page.Resources.Get "images/board/Brian Stevens.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Brian Stevens" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Brian Stevens" }}" />
         </div>
-        <figcaption>Brian Stevens - President</figcaption>
+        <figcaption>Brian Stevens - {{ i18n "role_president" }}</figcaption>
     </figure>
 
     <figure class="flex-none basis-52">
         {{ $image := .Page.Resources.Get "images/board/Erika Street Hopman.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Erika Street Hopman" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Erika Street Hopman" }}" />
         </div>
-        <figcaption>Erika Street Hopman - Vice President</figcaption>
+        <figcaption>Erika Street Hopman - {{ i18n "role_vice_president" }}</figcaption>
     </figure>
 
     <figure class="flex-none basis-52">
         {{ $image := .Page.Resources.Get "images/board/Matt Newman.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Matt Newman" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Matt Newman" }}" />
         </div>
-        <figcaption>Matt Newman — Secretary & Assistant Steward</figcaption>
+        <figcaption>Matt Newman — {{ i18n "role_secretary" | safeHTML }}</figcaption>
     </figure>
 
     <figure class="flex-none basis-52">
         {{ $image := .Page.Resources.Get "images/board/Jasmine Harb.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Jasmine Harb" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Jasmine Harb" }}" />
         </div>
-        <figcaption>Jasmine Harb - Treasurer</figcaption>
+        <figcaption>Jasmine Harb - {{ i18n "role_treasurer" }}</figcaption>
     </figure>
 
     <figure class="flex-none basis-52">
         {{ $image := .Page.Resources.Get "images/board/Jeff Daube.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Jeff Daube" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Jeff Daube" }}" />
         </div>
-        <figcaption>Jeff Daube — Site Steward</figcaption>
+        <figcaption>Jeff Daube — {{ i18n "role_steward" }}</figcaption>
     </figure>
 
     <figure class="flex-none basis-52">
         {{ $image := .Page.Resources.Get "images/board/Ed Bannon.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Ed Bannon" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Ed Bannon" }}" />
         </div>
         <figcaption>Ed Bannon</figcaption>
     </figure>
@@ -71,7 +71,7 @@
         {{ $image := .Page.Resources.Get "images/board/Kathleen McCarthy.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Kathleen McCarthy" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Kathleen McCarthy" }}" />
         </div>
         <figcaption>Kathleen McCarthy</figcaption>
     </figure>
@@ -80,7 +80,7 @@
         {{ $image := .Page.Resources.Get "images/board/Mary Joyce Cahill.jpeg" }}
         {{ $image := $image.Resize "150x150" }}
         <div class="gallery-image-wrapper">
-            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="Portrait of Mary Joyce Cahill" />
+            <img class="gallery-image mx-auto" loading="lazy" width="{{ $image.Width }}" height="{{ $image.Height }}" src="{{ $image.RelPermalink }}" alt="{{ i18n "portrait_of" "Mary Joyce Cahill" }}" />
         </div>
         <figcaption>Mary Joyce Cahill</figcaption>
     </figure>

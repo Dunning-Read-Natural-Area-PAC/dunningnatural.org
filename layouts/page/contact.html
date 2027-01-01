@@ -8,12 +8,12 @@
         <section class="grow shrink basis-full sm:basis-1 sm:min-w-96 px-3">
             <div class="w-full">
                 <div class="p-3">
-                    <h2>Contact form:</h2>
-                    <p><a target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSdifLaet7N8rVJyUUynD-tQtxm666f6ORmalJnGE1pYxiR81w/viewform?usp=sf_link">Contact Dunning Read Natural Area Park Advisory Council</a></p>
+                    <h2>{{ i18n "contact_form" }}</h2>
+                    <p><a target="_blank" href="https://docs.google.com/forms/d/e/1FAIpQLSdifLaet7N8rVJyUUynD-tQtxm666f6ORmalJnGE1pYxiR81w/viewform?usp=sf_link{{ if ne site.Language.Lang "en" }}&hl={{ site.Language.Lang }}{{ end }}">{{ i18n "contact_form_link" }}</a>{{ with i18n "in_english" }} ({{ . }}){{ end }}</p>
                 </div>
                 <div class="p-3">
-                    <h2>Email:</h2>
-                    <p><a href="https://mailhide.io/e/j5l2mphS" onclick="popup=window.open('https://mailhide.io/e/j5l2mphS','mailhidepopup','width=580,height=635'); return false;">d......@gmail.com</a> (click to reveal)</p>
+                    <h2>{{ i18n "email" }}</h2>
+                    <p><a href="https://mailhide.io/e/j5l2mphS" onclick="popup=window.open('https://mailhide.io/e/j5l2mphS','mailhidepopup','width=580,height=635'); return false;">d......@gmail.com</a> {{ i18n "email_reveal" }}</p>
                 </div>
                 <div class="p-3">
                     <h2>Facebook:</h2>
@@ -28,13 +28,13 @@
         <section class="grow shrink basis-full sm:basis-1 sm:min-w-96 px-3">
             <div class="w-full">
                 <div class="p-3">
-                    <h2>Location:</h2>
+                    <h2>{{ i18n "location" }}</h2>
                     <p>4050 North Oak Park Avenue, Chicago, IL 60634</p>
                 </div>
 
                 <div class="p-3 responsive-iframe-container">
                     <iframe loading="lazy"
-                        src="https://maps.google.com/maps?q=4050%20North%20Oak%20Park%20Avenue%2C%20Chicago%2C%20IL%2060634&amp;t=m&amp;z=12&amp;output=embed&amp;iwloc=near"
+                        src="https://maps.google.com/maps?q=4050%20North%20Oak%20Park%20Avenue%2C%20Chicago%2C%20IL%2060634&amp;t=m&amp;z=12&amp;output=embed&amp;iwloc=near{{ if ne site.Language.Lang "en" }}&hl={{ site.Language.Lang }}{{ end }}"
                         title="4050 North Oak Park Avenue, Chicago, IL 60634"
                         aria-label="4050 North Oak Park Avenue, Chicago, IL 60634"></iframe>
                 </div>
