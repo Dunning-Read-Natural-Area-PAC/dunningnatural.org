@@ -5,9 +5,7 @@
 <head>
     {{ partial "head.html" . }}
 
-    {{/* Served from this site (see the mounts in hugo.toml), which saves connecting to another one */}}
-    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
-    <script src="/vendor/leaflet/leaflet.js" defer></script>
+    {{ partial "head/leaflet.html" . }}
 </head>
 
 <body class="bg-light-green text-green">

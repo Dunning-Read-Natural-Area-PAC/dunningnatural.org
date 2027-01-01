@@ -1,0 +1,10 @@
+[
+    { "kind": "parking", "name": "Free parking", "latlng": [41.95426, -87.79722], "note": "Turn in from N Oak Park Ave." },
+    { "kind": "art", "name": "Nesewin – How to Breathe Underwater", "latlng": [41.95424, -87.79675], "note": "Steel sculpture at the trailhead, installed in 2019." },
+    { "kind": "bridge", "name": "North footbridge", "latlng": [41.95409, -87.80148], "note": "Crosses the swale to the hospital road." },
+    { "kind": "bridge", "name": "South footbridge", "latlng": [41.95353, -87.80111], "note": "Crosses the swale to the hospital road." },
+    { "kind": "bench", "name": "North council ring", "latlng": [41.95399, -87.80211], "note": "Circle of benches beside the trail." },
+    { "kind": "bench", "name": "South council ring", "latlng": [41.95318, -87.80158], "note": "Wooden benches just off the trail." },
+    { "kind": "bus", "name": "Bus stop: Irving Park & Oak Park", "latlng": [41.95284, -87.79622], "note": "CTA stop by the southeast corner." },
+    { "kind": "bus", "name": "Bus stop: Irving Park & Sayre", "latlng": [41.95282, -87.80100], "note": "CTA stop on the south side of the natural area." }
+]
